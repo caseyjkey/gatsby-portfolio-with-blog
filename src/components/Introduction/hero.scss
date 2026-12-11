@@ -2,10 +2,9 @@
 
 // === Animation Config Values (mirrored from animations/config.ts) ===
 // These keep SCSS in sync with JS animation constants.
-// viewLayer.duration = 0.6s, viewLayer.delay = 0.3s, socialView.delay = 0.6s
+// viewLayer.duration = 0.6s, viewLayer.delay = 0.3s
 $view-layer-duration: 0.6s;
 $view-layer-delay: 0.3s;
-$social-view-delay: 0.6s;
 
 // === Hero Wrap ===
 .hero-wrap {
@@ -170,7 +169,7 @@ $social-view-delay: 0.6s;
 
   #typewriter {
     position: relative;
-    margin-bottom: 6rem;
+    margin-bottom: 1rem;
     transition-delay: $view-layer-delay;
     height: 120px;
     display: flex;
@@ -196,7 +195,7 @@ $social-view-delay: 0.6s;
     animation: blink 1s step-end infinite;
   }
 
-  // Tech view (visible first, fades out when finished)
+  // Tech view (the rotating typewriter layer)
   .tech-view {
     opacity: 1;
     visibility: visible;
@@ -209,34 +208,6 @@ $social-view-delay: 0.6s;
       display: inline-block;
     }
 
-    &.is-finished {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      z-index: 1;
-      transition: opacity $view-layer-duration ease-out,
-                  visibility 0s linear $view-layer-duration;
-
-      .typewriter-cursor {
-        display: none;
-      }
-    }
-  }
-
-  // Social view (hidden first, fades in when finished)
-  .social-view {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    z-index: 1;
-    transition-delay: $social-view-delay;
-
-    &.is-finished {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      z-index: 2;
-    }
   }
 
   span#name {
@@ -585,17 +556,29 @@ $social-view-delay: 0.6s;
   font-size: 24px;
 }
 
-// === Social Style (wrapper around Socials) ===
-.hero-social-style {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.6s ease-out 1.8s, transform 0.6s ease-out 1.8s;
-  position: relative;
-  z-index: 30;
+@keyframes hero-social-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
 
-  &.is-finished {
+  to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+// === Social Style (wrapper around Socials) ===
+.hero-social-style {
+  // Static row below the typewriter: always visible, animated in with the
+  // rest of the hero (HERO_TIMING.socials: 450ms delay, 800ms, 10px rise,
+  // standard power-out easing).
+  position: relative;
+  z-index: 30;
+  animation: hero-social-enter 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
   }
 
   .hero-social-list {

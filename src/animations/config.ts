@@ -86,6 +86,7 @@ export const HERO_TIMING = {
   intro: { delay: 150, duration: 800, distance: 20 },
   typewriter: { delay: 300, duration: 800, distance: 10 },
   subtext: { delay: 450, duration: 800, distance: 10 },
+  socials: { delay: 450, duration: 800, distance: 10 },
   portrait: { delay: 400, duration: 1200, distance: 30, scaleFrom: 0.95, scaleTo: 1.0 },
   cta: { delay: 600, duration: 800, distance: 20 },
   arrow: { delay: 1000, duration: 800, distance: 0 },
@@ -252,9 +253,6 @@ export const CSS_TRANSITIONS = {
   viewLayer: {
     delay: 0.3, // seconds
     duration: 0.6, // seconds
-  },
-  socialView: {
-    delay: 0.6, // seconds
   },
 } as const;
 

@@ -86,13 +86,8 @@ export default function HeroSection() {
   const deleteSpeed = 10;
   const pauseDelay = 7000;
 
-  const [headerEnd, setHeaderEnd] = useState(false);
   const [textScale, setTextScale] = useState(1);
   const textRef = useRef<HTMLDivElement>(null);
-
-  const endHeader = () => {
-    setHeaderEnd(true);
-  };
 
   // Responsive text scaling based on viewport height
   useEffect(() => {
@@ -122,18 +117,17 @@ export default function HeroSection() {
     window.addEventListener('resize', calculateTextScale);
 
     return () => window.removeEventListener('resize', calculateTextScale);
-  }, [headerEnd]);
+  }, []);
 
   // Trigger entrance animations and typewriter
   useEffect(() => {
     const header = document.getElementById('typewriter1');
     const subheader = document.getElementById('typewriter2');
     if (!header || !subheader) return;
-    setHeaderEnd(false);
     header.textContent = '';
     subheader.textContent = '';
     let typewriter1 = new Typewriter(header, {
-      loop: false,
+      loop: true,
       delay: typingSpeed,
       deleteSpeed: deleteSpeed,
       autoStart: true,
@@ -171,37 +165,13 @@ export default function HeroSection() {
         .deleteChars(header.length);
     });
 
-    // Signal the transition to the social layer
-    typewriter1
-      .callFunction(endHeader)
-      .start();
+    typewriter1.start();
 
     return () => {
       (typewriter1 as unknown as { stop: () => void }).stop();
       (typewriter2 as unknown as { stop: () => void }).stop();
     };
   }, [regionalProfile.id]);
-
-  // Handle the transition to the final text
-  useEffect(() => {
-    if (headerEnd) {
-      const typewriter3 = new Typewriter('#typewriter3', {
-        loop: false,
-        delay: typingSpeed,
-        cursor: '|',
-        cursorClassName: 'typewriter-cursor',
-      });
-
-      typewriter3
-        .pauseFor(850)
-        .typeString("Find me on social media.")
-        .start();
-
-      return () => {
-        (typewriter3 as unknown as { stop: () => void }).stop();
-      };
-    }
-  }, [headerEnd]);
 
   const scrollToId = (id: string, offset = 0) => {
     const element = document.getElementById(id);
@@ -294,20 +264,18 @@ export default function HeroSection() {
                     id="typewriter"
                     style={{ transition: 'none' }}
                   >
-                    {/* TECH VIEW LAYER (visible first) */}
-                    <div className={`view-layer tech-view${headerEnd ? ' is-finished' : ''}`}>
+                    <div className="view-layer tech-view">
                       <h2 className="subheader">Focused on...</h2>
                       <h2 id="typewriter1" className="subheader"></h2>
                       <h2 id="typewriter2" className="subheader"></h2>
                     </div>
 
-                    {/* SOCIAL VIEW LAYER (fades in after) */}
-                    <div className={`view-layer social-view${headerEnd ? ' is-finished' : ''}`}>
-                      <h2 id="typewriter3" className="subheader"></h2>
-                      <div className={`hero-social-style${headerEnd ? ' is-finished' : ''}`}>
-                        <Socials className="hero-social-list" />
-                      </div>
-                    </div>
+                  </div>
+
+                  {/* Social links: static row below the typewriter,
+                      always visible (not part of the typed rotation) */}
+                  <div className="hero-social-style">
+                    <Socials className="hero-social-list" />
                   </div>
                 </div>
 
